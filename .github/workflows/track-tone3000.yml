@@ -1,0 +1,21 @@
+name: Track TONE3000
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: github.repository == 'desNotto/STONE9000'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fast-forward the upstream branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q
+          git fetch --no-tags https://github.com/tone-3000/tone3000-plugin.git refs/heads/main
+          gh auth setup-git
+          git push https://github.com/desNotto/STONE9000.git FETCH_HEAD:refs/heads/tone3000-main
